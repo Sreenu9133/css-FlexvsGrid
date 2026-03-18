@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./style.css">
+<title>Flex vs Grid Playground</title>
+
+</head>
+<body>
+
+<header>
+    <h1>⚡ Flexbox vs Grid Playground</h1>
+    <p>Switch layouts and observe behavior</p>
+</header>
+
+<div class="toggle">
+    <button id="flexBtn" class="active">Flexbox</button>
+    <button id="gridBtn">Grid</button>
+</div>
+
+<div id="layout" class="layout flex-mode">
+
+    <div class="card">
+        <h3>Card 1</h3>
+        <p>Flex aligns items in a single direction.</p>
+        <button>Read</button>
+    </div>
+
+    <div class="card">
+        <h3>Card 2</h3>
+        <p>Items wrap automatically in flexbox.</p>
+        <button>Read</button>
+    </div>
+
+    <div class="card">
+        <h3>Card 3</h3>
+        <p>Grid controls rows & columns together.</p>
+        <button>Read</button>
+    </div>
+
+    <div class="card">
+        <h3>Card 4</h3>
+        <p>Perfect for dashboards & layouts.</p>
+        <button>Read</button>
+    </div>
+
+    <div class="card">
+        <h3>Card 5</h3>
+        <p>Grid allows spanning elements.</p>
+        <button>Read</button>
+    </div>
+
+    <div class="card">
+        <h3>Card 6</h3>
+        <p>Flex is best for simple alignments.</p>
+        <button>Read</button>
+    </div>
+
+</div>
+
+<script>
+const flexBtn = document.getElementById("flexBtn");
+const gridBtn = document.getElementById("gridBtn");
+const layout = document.getElementById("layout");
+
+flexBtn.onclick = () => {
+    layout.classList.remove("grid-mode");
+    layout.classList.add("flex-mode");
+    flexBtn.classList.add("active");
+    gridBtn.classList.remove("active");
+};
+
+gridBtn.onclick = () => {
+    layout.classList.remove("flex-mode");
+    layout.classList.add("grid-mode");
+    gridBtn.classList.add("active");
+    flexBtn.classList.remove("active");
+};
+</script>
+
+</body>
+</html>
